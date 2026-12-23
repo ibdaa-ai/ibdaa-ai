@@ -1,63 +1,195 @@
 
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ibdaa AI | الإبداع بالذكاء الاصطناعي</title>
+<title>Ibdaa AI - Create Amazing Ads</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0b0b16;color:white}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29243b}
-.logo{font-size:28px;font-weight:bold;color:#e5c46b}
-nav button,.lang{background:transparent;color:white;border:1px solid #554a70;padding:10px;border-radius:9px;cursor:pointer}
-.hero{text-align:center;padding:90px 20px}
-h1{font-size:clamp(34px,6vw,65px);margin:15px 0;color:#e5c46b}
-.hero p{font-size:19px;color:#c5c1d3;line-height:1.9}
-.cta{display:inline-block;background:linear-gradient(90deg,#d9ad50,#8e62dc);color:white;padding:15px 30px;border-radius:12px;text-decoration:none;margin-top:20px;font-weight:bold}
-section{padding:45px 7%;text-align:center}
+body{margin:0;background:#0b0b16;color:#fff;font-family:Arial,sans-serif}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #39304c;flex-wrap:wrap;gap:15px}
+.logo{font-size:27px;font-weight:bold;color:#e7c56e}
+select,input,textarea{font:inherit}
+.lang{background:#211b30;color:white;padding:10px;border:1px solid #705a91;border-radius:9px}
+.hero{text-align:center;padding:65px 18px 45px}
+.hero h1{font-size:clamp(34px,6vw,58px);color:#e7c56e;margin:15px 0}
+.hero p{color:#c6c1d2;line-height:2;font-size:18px}
+.button{display:inline-block;background:linear-gradient(100deg,#d9ad50,#8656ce);color:#fff;border:0;padding:14px 27px;border-radius:11px;text-decoration:none;font-weight:bold;cursor:pointer}
+section{padding:35px 7%;text-align:center}
+h2{color:#e7c56e;font-size:30px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:#171528;border:1px solid #38304e;border-radius:17px;padding:28px}
-.card h3{color:#e5c46b}
-footer{text-align:center;padding:30px;color:#aaa;border-top:1px solid #29243b}
+.card{background:#191629;border:1px solid #403451;padding:25px;border-radius:17px}
+.card h3{color:#e7c56e}
+.creator{max-width:650px;margin:auto;background:#191629;border:1px solid #49385d;border-radius:20px;padding:25px;text-align:right}
+.creator label{display:block;margin:17px 0 8px;color:#e7c56e}
+.creator input,.creator textarea,.creator select{width:100%;padding:13px;border-radius:9px;border:1px solid #514465;background:#0e0d19;color:white}
+.creator textarea{min-height:110px;resize:vertical}
+.creator button{width:100%;margin-top:22px}
+#result{display:none;margin-top:20px;padding:18px;border:1px solid #b9934f;border-radius:12px;background:#100e1d;line-height:2}
+footer{text-align:center;padding:30px;color:#aaa;border-top:1px solid #39304c}
+a{color:#e7c56e}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">✦ Ibdaa AI</div>
-<select class="lang" id="lang" onchange="changeLang()">
+<select class="lang" id="language" onchange="changeLanguage()">
 <option value="ar">العربية</option>
 <option value="en">English</option>
 <option value="ku">Kurdî</option>
 </select>
 </header>
-<main>
+
 <div class="hero">
-<h1 id="title">حوّل فكرتك إلى إعلان مذهل</h1>
-<p id="desc">منصة إبداع AI لتصميم الإعلانات بالذكاء الاصطناعي<br>إبداع بلا حدود، وأفكار تصل إلى العالم.</p>
-<a class="cta" href="mailto:ibdaa.ai.business@gmail.com" id="cta">تواصل معنا</a>
+<h1 id="heroTitle">حوّل فكرتك إلى إعلان مذهل</h1>
+<p id="heroDesc">منصة إبداع AI لتصميم الإعلانات بالذكاء الاصطناعي<br>إبداع بلا حدود، وأفكار تصل إلى العالم.</p>
+<a class="button" href="#creator" id="heroButton">أنشئ إعلانك الآن</a>
 </div>
+
 <section>
-<h2 id="services">خدماتنا</h2>
+<h2 id="servicesTitle">خدماتنا</h2>
 <div class="cards">
-<div class="card"><h3 id="one">🎨 إعلانات الصور</h3><p id="onep">تصاميم إعلانية إبداعية.</p></div>
-<div class="card"><h3 id="two">🎬 إعلانات الفيديو</h3><p id="twop">أفكار فيديو تسويقية مميزة.</p></div>
-<div class="card"><h3 id="three">✨ أفكار ذكية</h3><p id="threep">حوّل أفكارك إلى محتوى جذاب.</p></div>
+<div class="card"><h3 id="service1">🎨 إعلانات الصور</h3><p id="service1d">تصاميم إعلانية إبداعية.</p></div>
+<div class="card"><h3 id="service2">🎬 إعلانات الفيديو</h3><p id="service2d">أفكار فيديو تسويقية مميزة.</p></div>
+<div class="card"><h3 id="service3">✨ أفكار ذكية</h3><p id="service3d">حوّل أفكارك إلى محتوى جذاب.</p></div>
 </div>
 </section>
-</main>
+
+<section id="creator">
+<h2 id="creatorTitle">صمّم إعلانك بالذكاء الاصطناعي</h2>
+<div class="creator">
+
+<label id="productLabel">اسم المنتج أو الشركة</label>
+<input id="product" placeholder="مثلاً: متجر ملابس">
+
+<label id="descriptionLabel">وصف الإعلان</label>
+<textarea id="description" placeholder="اكتب ماذا تريد أن يظهر في إعلانك..."></textarea>
+
+<label id="typeLabel">نوع الإعلان</label>
+<select id="type">
+<option value="صورة" id="imageOption">إعلان صورة</option>
+<option value="فيديو" id="videoOption">إعلان فيديو</option>
+</select>
+
+<label id="adLanguageLabel">لغة الإعلان</label>
+<select id="adLanguage">
+<option>العربية</option>
+<option>English</option>
+<option>Kurdî</option>
+</select>
+
+<button class="button" onclick="createAd()" id="createButton">إنشاء الإعلان</button>
+
+<div id="result"></div>
+</div>
+</section>
+
+<section>
+<h2 id="contactTitle">تواصل معنا</h2>
+<p><a href="mailto:ibdaa.ai.business@gmail.com">ibdaa.ai.business@gmail.com</a></p>
+</section>
+
 <footer>© 2026 Ibdaa AI | جميع الحقوق محفوظة</footer>
+
 <script>
-const data={
-ar:["حوّل فكرتك إلى إعلان مذهل","منصة إبداع AI لتصميم الإعلانات بالذكاء الاصطناعي<br>إبداع بلا حدود، وأفكار تصل إلى العالم.","تواصل معنا","خدماتنا","🎨 إعلانات الصور","تصاميم إعلانية إبداعية.","🎬 إعلانات الفيديو","أفكار فيديو تسويقية مميزة.","✨ أفكار ذكية","حوّل أفكارك إلى محتوى جذاب."],
-en:["Turn your idea into an amazing ad","Ibdaa AI is a platform for creative AI advertising.<br>Unlimited creativity, ideas for the world.","Contact us","Our Services","🎨 Image Ads","Creative advertising designs.","🎬 Video Ads","Distinctive marketing video ideas.","✨ Smart Ideas","Turn your ideas into engaging content."],
-ku:["Ramanê xwe bike reklameke ecêb","Ibdaa AI platformeke ji bo sêwirana reklaman bi AI ye.<br>Afirîneriya bê sînor.","Peywendî","Xizmetên me","🎨 Reklamên wêne","Sêwirana reklaman.","🎬 Reklamên vîdyoyê","Ramanên vîdyoyên bazirganî.","✨ Ramanên jîr","Ramanên xwe bike naverokeke balkêş."]
+const translations={
+ar:{
+title:"حوّل فكرتك إلى إعلان مذهل",
+desc:"منصة إبداع AI لتصميم الإعلانات بالذكاء الاصطناعي<br>إبداع بلا حدود، وأفكار تصل إلى العالم.",
+hero:"أنشئ إعلانك الآن",services:"خدماتنا",
+s1:"🎨 إعلانات الصور",s1d:"تصاميم إعلانية إبداعية.",
+s2:"🎬 إعلانات الفيديو",s2d:"أفكار فيديو تسويقية مميزة.",
+s3:"✨ أفكار ذكية",s3d:"حوّل أفكارك إلى محتوى جذاب.",
+creator:"صمّم إعلانك بالذكاء الاصطناعي",
+product:"اسم المنتج أو الشركة",description:"وصف الإعلان",
+type:"نوع الإعلان",language:"لغة الإعلان",
+image:"إعلان صورة",video:"إعلان فيديو",
+create:"إنشاء الإعلان",contact:"تواصل معنا",
+placeholder:"مثلاً: متجر ملابس",
+descPlaceholder:"اكتب ماذا تريد أن يظهر في إعلانك...",
+empty:"يرجى كتابة اسم المنتج ووصف الإعلان أولاً.",
+result:"تم تجهيز طلب إعلانك! هذه معاينة لمعلومات الطلب. لتوليد صورة أو فيديو فعلياً، يجب ربط المنصة بخدمة ذكاء اصطناعي."
+},
+en:{
+title:"Turn Your Idea Into an Amazing Ad",
+desc:"Ibdaa AI is a creative AI advertising platform.<br>Unlimited creativity and ideas for the world.",
+hero:"Create Your Ad",services:"Our Services",
+s1:"🎨 Image Ads",s1d:"Creative advertising designs.",
+s2:"🎬 Video Ads",s2d:"Distinctive marketing video ideas.",
+s3:"✨ Smart Ideas",s3d:"Turn your ideas into engaging content.",
+creator:"Create Your AI Advertisement",
+product:"Product or Company Name",description:"Ad Description",
+type:"Advertisement Type",language:"Ad Language",
+image:"Image Advertisement",video:"Video Advertisement",
+create:"Create Advertisement",contact:"Contact Us",
+placeholder:"Example: Clothing store",
+descPlaceholder:"Describe what you want in your advertisement...",
+empty:"Please enter the product name and description.",
+result:"Your advertisement request is ready! This is a preview. Actual image or video generation requires connecting an AI service."
+},
+ku:{
+title:"Ramanê xwe bike reklameke ecêb",
+desc:"Ibdaa AI platformeke afirîner e ji bo reklaman bi AI.<br>Afirîneriya bê sînor.",
+hero:"Reklama xwe çêke",services:"Xizmetên me",
+s1:"🎨 Reklamên wêne",s1d:"Sêwirana reklamên afirîner.",
+s2:"🎬 Reklamên vîdyoyê",s2d:"Ramanên vîdyoyên bazirganî.",
+s3:"✨ Ramanên jîr",s3d:"Ramanên xwe bike naverokeke balkêş.",
+creator:"Reklama xwe bi AI çêke",
+product:"Navê hilberê an şirketê",description:"Danasîna reklamê",
+type:"Cureya reklamê",language:"Zimanê reklamê",
+image:"Reklama wêne",video:"Reklama vîdyoyê",
+create:"Reklamê çêke",contact:"Peywendî",
+placeholder:"Mînak: Dikana cil û bergan",
+descPlaceholder:"Binivîse tu dixwazî di reklamê de çi hebe...",
+empty:"Ji kerema xwe navê hilberê û danasînê binivîse.",
+result:"Daxwaza reklama te amade ye! Ji bo çêkirina wêne an vîdyoyê, girêdana bi servîsek AI hewce ye."
+}
 };
-function changeLang(){
-let l=document.getElementById("lang").value,d=data[l];
-document.documentElement.lang=l;
-document.documentElement.dir=l==="ar"?"rtl":"ltr";
-["title","desc","cta","services","one","onep","two","twop","three","threep"].forEach((id,i)=>document.getElementById(id).innerHTML=d[i]);
+
+function changeLanguage(){
+let lang=document.getElementById("language").value;
+let t=translations[lang];
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+const ids={
+heroTitle:"title",heroDesc:"desc",heroButton:"hero",
+servicesTitle:"services",service1:"s1",service1d:"s1d",
+service2:"s2",service2d:"s2d",service3:"s3",service3d:"s3d",
+creatorTitle:"creator",productLabel:"product",
+descriptionLabel:"description",typeLabel:"type",
+adLanguageLabel:"language",imageOption:"image",
+videoOption:"video",createButton:"create",contactTitle:"contact"
+};
+Object.keys(ids).forEach(id=>{
+document.getElementById(id).innerHTML=t[ids[id]];
+});
+document.getElementById("product").placeholder=t.placeholder;
+document.getElementById("description").placeholder=t.descPlaceholder;
+}
+
+function createAd(){
+let product=document.getElementById("product").value.trim();
+let description=document.getElementById("description").value.trim();
+let type=document.getElementById("type").value;
+let language=document.getElementById("adLanguage").value;
+let lang=document.getElementById("language").value;
+let result=document.getElementById("result");
+if(!product||!description){
+alert(translations[lang].empty);
+return;
+}
+result.style.display="block";
+result.innerHTML="<strong>"+translations[lang].result+"</strong><br><br>"+
+"المنتج: "+escapeHTML(product)+"<br>"+
+"الوصف: "+escapeHTML(description)+"<br>"+
+"النوع: "+escapeHTML(type)+"<br>"+
+"اللغة: "+escapeHTML(language);
+}
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 </script>
 </body>
